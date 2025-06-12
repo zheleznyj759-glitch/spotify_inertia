@@ -1,9 +1,11 @@
+<script setup>
+</script>
 <template>
     <div>
         <header>
             <nav>
-                <a href="/">Home</a>
-                <a href="/about">About</a>
+                <Link href="/">Home</Link>
+                <Link href="/about">About</Link>
             </nav>
         </header>
         <main>

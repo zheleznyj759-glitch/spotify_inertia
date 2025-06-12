@@ -1,16 +1,12 @@
 <script setup>
-import SampleLayout2 from "../Layouts/SampleLayout2.vue"
 defineProps({
     user: String,
 });
 
-defineOptions({
-    layout: SampleLayout2
-});
-
 </script>
 <template>
+    <Head title="About"/>
     <div>
-        <h1 class="text-red-600">Welcome to About {{ user }}</h1>
+        <h1 class="text-red-600">Welcome to About</h1>
     </div>
 </template>
