@@ -1,7 +1,4 @@
 <script setup>
-import SampleLayout from "../Layouts/SampleLayout.vue"
-
-defineOptions({ layout: SampleLayout });
 </script>
 <template>
     <Head :title="`${$page.component}`"/>
