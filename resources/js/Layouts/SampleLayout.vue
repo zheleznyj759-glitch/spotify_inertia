@@ -4,8 +4,8 @@
     <div>
         <header>
             <nav>
-                <Link href="/">Home</Link>
-                <Link href="/about">About</Link>
+                <Link :href="route('home')">Home</Link>
+                <Link :href="route('about')">About</Link>
             </nav>
         </header>
         <main>
