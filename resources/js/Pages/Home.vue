@@ -6,6 +6,6 @@ defineOptions({ layout: SampleLayout });
 <template>
     <Head :title="`${$page.component}`"/>
     <div>
-        <h1 class="text-red-600">Welcome to Home {{ $page.props.age }}</h1>
+        <h1 class="text-red-600">Welcome to Home {{ $page.props.auth.user }}</h1>
     </div>
 </template>

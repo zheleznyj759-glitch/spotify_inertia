@@ -5,7 +5,6 @@
         <header>
             <nav>
                 <Link :href="route('home')">Home</Link>
-                <Link :href="route('about')">About</Link>
             </nav>
         </header>
         <main>

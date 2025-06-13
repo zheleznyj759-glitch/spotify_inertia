@@ -38,7 +38,6 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth.user' => 'auriel james',
-            'age' => 22,
         ];
     }
 }
