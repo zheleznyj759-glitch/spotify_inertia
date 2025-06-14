@@ -4,7 +4,7 @@
             <h1 class="text-[34px] md:text-[47px] leading-tight tracking-tight font-bold">Sign up to</h1>
             <h1 class="text-[34px] md:text-[47px] leading-tight tracking-tight font-bold">start listening</h1>
         </div>
-        <form class="flex flex-col gap-4 w-full">
+        <form class="flex flex-col gap-4 w-full py-4">
             <div class="flex flex-col items-start w-full gap-1">
                 <label class="text-sm font-semibold">Full name</label>
                 <input class="border border-gray-500 rounded-sm w-full py-2 px-2" type="text" placeholder="Enter you name"/>
@@ -17,10 +17,10 @@
                 <label class="text-sm font-semibold">Password</label>
                 <input class="border border-gray-500 rounded-sm w-full py-2 px-2" type="password"/>
             </div>
-            <div class="flex flex-col items-start w-full gap-1">
+            <!-- <div class="flex flex-col items-start w-full gap-1">
                 <label class="text-sm font-semibold">Password confirm</label>
                 <input class="border border-gray-500 rounded-sm w-full py-2 px-2" type="password"/>
-            </div>
+            </div> -->
             <button 
                 type="submit"
                 class="bg-green-500 px-16 py-2 text-black font-bold rounded-full w-full hover:cursor-pointer"

@@ -5,6 +5,6 @@ defineOptions({ layout: AuthLayout });
 </script>
 
 <template>
-    <Head :title="`${$page.component.replace(/^Auth\//i, '').toLowerCase()}`"/>
+    <Head :title="`${$page.component.replace(/^Auth\//i, '')}`"/>
     <RegisterForm />
 </template>

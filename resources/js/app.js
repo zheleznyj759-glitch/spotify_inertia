@@ -7,7 +7,7 @@ import { ZiggyVue } from '../../vendor/tightenco/ziggy'
 import DefaultLayout from './Layouts/DefaultLayout.vue'
 
 createInertiaApp({
-  title: (title) => `My app | ${title}`,
+  title: (title) => `Spotify | ${title}`,
   resolve: name => {
     const pages = import.meta.glob('./Pages/**/*.vue', { eager: true })
     let page = pages[`./Pages/${name}.vue`]
