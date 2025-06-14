@@ -30,7 +30,7 @@
         </form>
         <div class="flex gap-1 text-md md:text-md">
             <span class="text-gray-500">Already have an account?</span>
-            <Link :href="route('login')" class="underline">Login here.</Link>
+            <Link :href="route('login')" class="underline">Login here</Link>
         </div>
     </div>
 </template>
