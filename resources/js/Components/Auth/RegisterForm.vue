@@ -27,10 +27,6 @@ const submit = () => {
             <TextInput name="Full name" v-model="form.name" :message="form.errors.name"/>
             <TextInput name="Email address" v-model="form.email" :message="form.errors.email"/>
             <TextInput name="Password" v-model="form.password" :message="form.errors.password" type="password"/>
-            <!-- <div class="flex flex-col items-start w-full gap-1">
-                <label class="text-sm font-semibold">Password confirm</label>
-                <input class="border border-gray-500 rounded-sm w-full py-2 px-2" type="password"/>
-            </div> -->
             <button 
                 class="bg-green-500 px-16 py-2 text-black font-bold rounded-full w-full"
                 :disabled="form.processing"

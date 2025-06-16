@@ -9,4 +9,6 @@ Route::inertia('/', 'Home')->name('home');
 
 Route::inertia('/auth/register', 'Auth/Register')->name('register');
 Route::post('/register', [AuthController::class, 'register']);
+
 Route::inertia('/auth/login', 'Auth/Login')->name('login');
+Route::post('/login', [AuthController::class, 'login']);
