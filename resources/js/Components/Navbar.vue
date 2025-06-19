@@ -6,7 +6,7 @@ import Logo from '../Components/Auth/Logo.vue'
         <div class="flex items-center gap-6 px-5">
             <Logo size="small" />
             <div class="flex px-1 gap-2">
-                <div class="w-12 h-12 bg-neutral-900 rounded-full flex items-center justify-center">
+                <div class="w-12 h-12 bg-neutral-900 hover:bg-neutral-800 hover:cursor-pointer transition-all duration-300 rounded-full flex items-center justify-center">
                     <svg data-encore-id="icon" fill="white" role="img" aria-hidden="true"
                         class="e-9960-icon e-9960-baseline h-6" viewBox="0 0 24 24">
                         <path
@@ -24,8 +24,9 @@ import Logo from '../Components/Auth/Logo.vue'
                         </path>
                     </svg>
                     <input
-                        class="border-1 border-neutral-900 bg-neutral-900 min-w-[320px] w-[472px] max-w-[472px] py-[10px] rounded-full px-12 placeholder-neutral-400"
-                        placeholder="What do you want to play?" />
+                        class="outline-none focus:ring-2 hover:bg-neutral-800 bg-neutral-900 transition-all duration-300 min-w-[320px] w-[472px] max-w-[472px] py-[12px] rounded-full px-12 placeholder-neutral-400"
+                        placeholder="What do you want to play?"
+                    />
                     <div class="absolute right-1 top-3 border-l border-l-[#a4a4a4] border-opacity-50 px-3">
                         <svg data-encore-id="icon" role="img" fill="#a3a3a3" aria-hidden="true"
                             class="e-9960-icon e-9960-baseline h-6" viewBox="0 0 24 24">
