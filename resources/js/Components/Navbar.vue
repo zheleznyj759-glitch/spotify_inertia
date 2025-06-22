@@ -1,12 +1,14 @@
 <script setup>
 import Logo from '../Components/Auth/Logo.vue'
+import NavDropdown from './NavDropdown.vue';
 </script>
 <template>
     <nav class="py-2 px-[8px] flex justify-between items-center">
         <div class="flex items-center gap-6 px-5">
             <Logo size="small" />
             <div class="flex px-1 gap-2">
-                <div class="w-12 h-12 bg-neutral-900 hover:bg-neutral-800 hover:cursor-pointer transition-all duration-300 rounded-full flex items-center justify-center">
+                <div
+                    class="w-12 h-12 bg-neutral-900 hover:bg-neutral-800 hover:cursor-pointer transition-all duration-300 rounded-full flex items-center justify-center">
                     <svg data-encore-id="icon" fill="white" role="img" aria-hidden="true"
                         class="e-9960-icon e-9960-baseline h-6" viewBox="0 0 24 24">
                         <path
@@ -25,8 +27,7 @@ import Logo from '../Components/Auth/Logo.vue'
                     </svg>
                     <input
                         class="outline-none focus:ring-2 hover:bg-neutral-800 bg-neutral-900 transition-all duration-300 min-w-[320px] w-[472px] max-w-[472px] py-[12px] rounded-full px-12 placeholder-neutral-400"
-                        placeholder="What do you want to play?"
-                    />
+                        placeholder="What do you want to play?" />
                     <div class="absolute right-1 top-3 border-l border-l-[#a4a4a4] border-opacity-50 px-3">
                         <svg data-encore-id="icon" role="img" fill="#a3a3a3" aria-hidden="true"
                             class="e-9960-icon e-9960-baseline h-6" viewBox="0 0 24 24">
@@ -68,9 +69,7 @@ import Logo from '../Components/Auth/Logo.vue'
                     d="M3.849 10.034c-.021-.465.026-.93.139-1.381H1.669c.143-.303.375-.556.665-.724l.922-.532a1.63 1.63 0 0 0 .436-2.458 1.8 1.8 0 0 1-.474-1.081q-.014-.287.057-.563a1.12 1.12 0 0 1 .627-.7 1.2 1.2 0 0 1 .944 0q.225.1.392.281c.108.12.188.263.237.417q.074.276.057.561a1.8 1.8 0 0 1-.475 1.084 1.6 1.6 0 0 0-.124 1.9c.36-.388.792-.702 1.272-.927v-.015c.48-.546.768-1.233.821-1.958a3.2 3.2 0 0 0-.135-1.132 2.657 2.657 0 0 0-5.04 0c-.111.367-.157.75-.135 1.133.053.724.341 1.41.821 1.955A.13.13 0 0 1 2.565 6a.13.13 0 0 1-.063.091l-.922.532A3.2 3.2 0 0 0-.004 9.396v.75h3.866c.001-.033-.01-.071-.013-.112m10.568-3.4-.922-.532a.13.13 0 0 1-.064-.091.12.12 0 0 1 .028-.1c.48-.546.768-1.233.821-1.958a3.3 3.3 0 0 0-.135-1.135A2.64 2.64 0 0 0 12.7 1.233a2.67 2.67 0 0 0-3.042.64 2.65 2.65 0 0 0-.554.948c-.11.367-.156.75-.134 1.133.053.724.341 1.41.821 1.955.005.006 0 .011 0 .018.48.225.911.54 1.272.927a1.6 1.6 0 0 0-.125-1.907 1.8 1.8 0 0 1-.474-1.081q-.015-.287.057-.563a1.12 1.12 0 0 1 .627-.7 1.2 1.2 0 0 1 .944 0q.225.1.392.281.162.182.236.413c.05.184.07.375.058.565a1.8 1.8 0 0 1-.475 1.084 1.633 1.633 0 0 0 .438 2.456l.922.532c.29.169.52.421.664.724h-2.319c.113.452.16.918.139 1.383 0 .04-.013.078-.017.117h3.866v-.75a3.2 3.2 0 0 0-1.58-2.778v.004zm-3.625 6-.922-.532a.13.13 0 0 1-.061-.144.1.1 0 0 1 .025-.047 3.33 3.33 0 0 0 .821-1.958 3.2 3.2 0 0 0-.135-1.132 2.657 2.657 0 0 0-5.041 0c-.11.367-.156.75-.134 1.133.053.724.341 1.41.821 1.955a.13.13 0 0 1 .028.106.13.13 0 0 1-.063.091l-.922.532a3.2 3.2 0 0 0-1.584 2.773v.75h8.75v-.75a3.2 3.2 0 0 0-1.583-2.781zm-5.5 2.023c.143-.303.375-.556.665-.724l.922-.532a1.63 1.63 0 0 0 .436-2.458 1.8 1.8 0 0 1-.474-1.081q-.015-.287.057-.563a1.12 1.12 0 0 1 .627-.7 1.2 1.2 0 0 1 .944 0q.225.1.392.281c.108.12.188.263.237.417q.073.276.057.561a1.8 1.8 0 0 1-.475 1.084 1.632 1.632 0 0 0 .438 2.456l.922.532c.29.169.52.421.664.724z">
                 </path>
             </svg>
-            <div class="h-12 w-12 bg-neutral-800 rounded-full p-2">
-                <img src="https://avatars.githubusercontent.com/u/61530799?v=4" class="rounded-full" />
-            </div>
+            <NavDropdown />
         </div>
 
         <!-- <Link :href="route('home')">Home</Link> -->
