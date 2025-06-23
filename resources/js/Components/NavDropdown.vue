@@ -1,4 +1,5 @@
 <script setup>
+import { Link } from '@inertiajs/vue3'
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const isOpen = ref(false)
@@ -31,16 +32,16 @@ const handleLogOut = () => {
 }
 </script>
 <template>
-    <div class="h-12 w-12 bg-neutral-800 rounded-full p-2 hover:cursor-pointer">
+    <div class="h-12 w-12 bg-neutral-800 rounded-full p-2 hover:cursor-pointer shadow-lg">
         <img src="https://avatars.githubusercontent.com/u/61530799?v=4" class="rounded-full" @click="toggleDropdown" />
         <div class="relative py-2">
             <div v-if="isOpen"
                 class="absolute right-[-6px] mt-2 w-50 bg-neutral-800 text-white rounded-sm shadow-lg z-50 px-1">
                 <div class="py-2">
-                    <a href="#"
+                    <Link href="/profile"
                         class="block px-4 py-[10px] font-semibold text-sm hover:bg-neutral-700 transition-colors">
                         Profile
-                    </a>
+                    </Link>
 
                     <a href="#"
                         class="flex items-center justify-between px-4 py-[10px] font-semibold text-sm hover:bg-neutral-700 transition-colors">
@@ -76,10 +77,11 @@ const handleLogOut = () => {
 
                     <div class="border-t border-neutral-600 my-2"></div>
 
-                    <div class="block px-4 py-[10px] font-semibold text-sm hover:bg-neutral-700 transition-colors"
-                        @click="handleLogOut">
-                        Log out
-                    </div>
+                    <Link class="block px-4 py-[10px] font-semibold text-sm hover:bg-neutral-700 transition-colors"
+                        href="/auth/login"
+                    >
+                    Log out
+                    </Link>
                 </div>
             </div>
 
