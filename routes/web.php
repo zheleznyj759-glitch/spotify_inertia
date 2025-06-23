@@ -6,6 +6,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\AuthController;
 
 Route::inertia('/', 'Home')->name('home');
+Route::inertia('/profile', 'Profile')->name('profile');
 
 Route::inertia('/auth/register', 'Auth/Register')->name('register');
 Route::post('/register', [AuthController::class, 'register']);

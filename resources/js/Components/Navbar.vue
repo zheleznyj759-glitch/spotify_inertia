@@ -1,13 +1,15 @@
 <script setup>
+import { Link } from '@inertiajs/vue3';
 import Logo from '../Components/Auth/Logo.vue'
 import NavDropdown from './NavDropdown.vue';
 </script>
 <template>
-    <nav class="py-2 px-[8px] flex justify-between items-center">
+    <nav class="px-[8px] flex justify-between items-center">
         <div class="flex items-center gap-6 px-5">
             <Logo size="small" />
             <div class="flex px-1 gap-2">
-                <div
+                <Link
+                    href="/"
                     class="w-12 h-12 bg-neutral-900 hover:bg-neutral-800 hover:cursor-pointer transition-all duration-300 rounded-full flex items-center justify-center">
                     <svg data-encore-id="icon" fill="white" role="img" aria-hidden="true"
                         class="e-9960-icon e-9960-baseline h-6" viewBox="0 0 24 24">
@@ -15,7 +17,7 @@ import NavDropdown from './NavDropdown.vue';
                             d="M13.5 1.515a3 3 0 0 0-3 0L3 5.845a2 2 0 0 0-1 1.732V21a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-6h4v6a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V7.577a2 2 0 0 0-1-1.732z">
                         </path>
                     </svg>
-                </div>
+                </Link>
                 <div class="relative">
                     <svg data-encore-id="icon" role="img" fill="#a3a3a3" aria-hidden="true"
                         class="e-9960-icon e-9960-baseline M9l40ptEBXPm03dU3X1k absolute top-3 left-3 h-6"
@@ -41,10 +43,10 @@ import NavDropdown from './NavDropdown.vue';
             </div>
         </div>
         <div class="flex items-center gap-6">
-            <button class="bg-white font-bold text-sm px-3 py-[6px] rounded-full text-black">
+            <button class="bg-white font-bold text-sm px-4 py-[6px] rounded-full text-black">
                 Explore Premium
             </button>
-            <div class="flex items-center gap-2 px-1">
+            <div class="flex items-center gap-1 px-1">
                 <svg data-encore-id="icon" role="img" fill="#a3a3a3" aria-hidden="true"
                     class="e-9960-icon e-9960-baseline h-4" viewBox="0 0 16 16"
                     style="--encore-icon-height: var(--encore-graphic-size-decorative-smaller); --encore-icon-width: var(--encore-graphic-size-decorative-smaller);">
@@ -53,7 +55,7 @@ import NavDropdown from './NavDropdown.vue';
                     </path>
                     <path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13"></path>
                 </svg>
-                <p class="text-neutral-400 text-sm font-bold">Install App</p>
+                <p class="text-neutral-400 text-sm font-bold pr-3">Install App</p>
             </div>
             <svg data-encore-id="icon" role="img" fill="#a3a3a3" aria-hidden="true"
                 class="e-9960-icon e-9960-baseline h-4" viewBox="0 0 16 16"
