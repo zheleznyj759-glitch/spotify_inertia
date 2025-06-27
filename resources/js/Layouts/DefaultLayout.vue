@@ -10,7 +10,7 @@ import PlayerControls from '../Components/PlayerControls.vue';
         </header>
         <main class="flex-1 flex gap-2 px-2">
             <Sidebar />
-            <div class="relative flex-1 bg-gradient-to-b from-[#5a4354] to-neutral-900 rounded-md overflow-hidden">
+            <div class="relative flex-1 bg-gradient-to-b from-[#5a4354] via-neutral-800 to-neutral-900 rounded-md overflow-hidden">
                 <slot />
             </div>
         </main>
