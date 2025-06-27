@@ -2,10 +2,10 @@
 import { ref, computed } from 'vue'
 
 const track = ref({
-    title: 'Multo',
-    artist: 'Cup of Joe',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
-    cover: 'https://scontent.fmnl17-2.fna.fbcdn.net/v/t51.75761-15/503343452_18516327553054369_5569320150081154990_n.jpg?stp=dst-jpegr_tt6&_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHToPMKwQfmKlAB2Z78jJW2s4kx77LJ786ziTHvssnvztTlxfvgCr8toc1KQ4LQFk7-CrUzIa8Ow_m3OhJIEHey&_nc_ohc=Bj9Gm9C9jHgQ7kNvwHry1H_&_nc_oc=AdlfP2PvqH41-F0QdT12ga6pfGp-JdCn4InfZhYqUm6FqwxRL3fksvfA-VpZCUwJ5cM&_nc_zt=23&se=-1&_nc_ht=scontent.fmnl17-2.fna&_nc_gid=mHKAHSQXUEsFcd6qSr4M7w&oh=00_AfN9x1aGTfOCB2mrjwhrW3AVMwCSKrsm9bBZw5XAwEjpnQ&oe=68608AF2'
+    title: 'Jelo Cruz',
+    artist: 'Jelo Cruz',
+    src: 'storage/jelo.mp3',
+    cover: 'https://us-tuna-sounds-images.voicemod.net/2aa7b24c-644a-4309-8f6f-64ea5c968b01-1645526563213.jpg'
 })
 
 const audioRef = ref(null)
