@@ -29,7 +29,13 @@ onUnmounted(() => {
 </script>
 <template>
     <div class="h-12 w-12 bg-neutral-800 rounded-full p-2 hover:cursor-pointer shadow-xl">
-        <img src="https://avatars.githubusercontent.com/u/61530799?v=4" class="rounded-full" @click="toggleDropdown" />
+        <span
+        class="h-full w-full rounded-full text-green-950 bg-green-400 font-bold flex items-center justify-center"
+        @click="toggleDropdown"
+        >
+        <p class="pb-[3px]">{{ $page.props.auth.user.name[0] }}</p>
+        </span>
+        <!-- <img src="https://avatars.githubusercontent.com/u/61530799?v=4" class="rounded-full" @click="toggleDropdown" /> -->
         <div class="relative py-2">
             <div
                 v-if="isOpen"
