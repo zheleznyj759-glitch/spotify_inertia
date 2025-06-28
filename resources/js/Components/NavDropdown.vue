@@ -26,10 +26,6 @@ onUnmounted(() => {
     document.removeEventListener('keydown', handleEscape)
 })
 
-const handleLogOut = () => {
-    console.log('User logged out')
-    route('login');
-}
 </script>
 <template>
     <div class="h-12 w-12 bg-neutral-800 rounded-full p-2 hover:cursor-pointer shadow-xl">
@@ -81,10 +77,11 @@ const handleLogOut = () => {
 
                     <div class="border-t border-neutral-600 my-2"></div>
 
-                    <Link class="block px-4 py-[10px] font-semibold text-sm hover:bg-neutral-700 transition-colors"
-                        href="/auth/login"
+                    <Link class="block px-4 w-full hover:cursor-pointer text-start py-[10px] font-semibold text-sm hover:bg-neutral-700 transition-colors"
+                        :href="route('logout')"
+                        method="post"
                     >
-                    Log out
+                        Log out
                     </Link>
                 </div>
             </div>
