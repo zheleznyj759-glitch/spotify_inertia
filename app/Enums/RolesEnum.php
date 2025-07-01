@@ -5,7 +5,7 @@ namespace App\Enums;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Support\Str;
 
-enum RolesEnums: string implements HasLabel
+enum RolesEnum: string implements HasLabel
 {
     case ADMIN = 'admin';
     case DISTRIBUTOR = 'distributor';
