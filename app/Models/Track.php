@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
+use App\Models\Category;
 
 class Track extends Model
 {
@@ -21,4 +23,19 @@ class Track extends Model
         'artist_id',
         'genre_id',
     ];
+
+    public function artist()
+    {
+        return $this->belongsTo(User::class, 'artist_id');
+    }
+
+    public function distributor()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function genre()
+    {
+        return $this->belongsTo(Category::class, 'genre_id');
+    }
 }

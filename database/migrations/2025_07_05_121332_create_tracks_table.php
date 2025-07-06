@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('slug');
-            $table->string('cover_path');
+            $table->string('cover_path')->nullable();
             $table->string('audio_path');
             $table->string('file_name');
             $table->string('file_type');

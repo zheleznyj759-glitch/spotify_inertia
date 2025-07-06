@@ -74,4 +74,19 @@ class CategoryResource extends Resource
             'edit' => Pages\EditCategory::route('/{record}/edit'),
         ];
     }
+
+    public static function getNavigationLabel(): string
+    {
+        return 'Genres';
+    }
+
+    public static function getModelLabel(): string
+    {
+        return 'Genres';
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return 'Genres';
+    }
 }
