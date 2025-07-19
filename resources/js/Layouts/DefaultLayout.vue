@@ -1,21 +1,133 @@
 <script setup>
+import { ref, watchEffect, watch } from 'vue';
 import Navbar from '../Components/Navbar.vue';
 import Sidebar from '../Components/Sidebar.vue';
 import PlayerControls from '../Components/PlayerControls.vue';
+import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
+const message = ref('')
+watch(open, (val) => {
+    if (!val) message.value = '';
+});
+
+const messages = ref([{
+    content: 'Hello! How can I assist you today?',
+    direction: 'user',
+}]);
+
+watch(messages, (newMessages) => {
+    console.log('Messages updated:', newMessages);
+}, { deep: true });
+
+const handleSubmit = () => {
+    messages.value.push({
+        content: message.value,
+        direction: 'agent',
+    });
+    message.value = '';
+}
+
 </script>
 <template>
-    <div class="flex flex-col w-screen h-screen bg-gradient-to-b from-black to-neutral-950 text-white overflow-x-auto py-2 gap-2">
+    <div
+        class="flex flex-col w-screen h-screen bg-gradient-to-b from-black to-neutral-950 text-white overflow-x-auto py-2 gap-2">
+
         <header>
             <Navbar />
         </header>
-        <main class="flex-1 flex gap-2 px-2">
+
+        <main class="relative flex-1 flex gap-2 px-2">
             <Sidebar />
-            <div class="relative flex-1 bg-gradient-to-b from-[#5a4354] via-neutral-800 to-neutral-900 rounded-md overflow-hidden">
+            <div
+                class="relative flex-1 bg-gradient-to-b from-[#5a4354] via-neutral-800 to-neutral-900 rounded-md overflow-hidden">
                 <slot />
             </div>
+
+            <div class="absolute bottom-10 right-10 z-50">
+                <Popover v-slot="{ open }" class="relative">
+                    <div v-if="open" class="fixed inset-0 bg-black/60 z-40"></div>
+
+                    <PopoverButton class="focus:outline-none relative z-50 animate-bounce">
+                        <img src="https://img.icons8.com/fluent/512/github-copilot.png" class="h-12 w-12"
+                            alt="AI Chat" />
+                    </PopoverButton>
+
+                    <PopoverPanel class="absolute bottom-18 right-0 z-50">
+                        <div class="moving-border p-[2px] rounded-lg">
+                            <div
+                                class="max-h-[24rem] w-90 rounded-lg bg-sky-950 text-white shadow-xl p-4 relative flex flex-col">
+                                <div class="absolute -bottom-1 right-4 w-4 h-4 rotate-45 shadow z-10 bg-sky-950"></div>
+
+                                <span class="font-bold text-xl mb-4">Chat Assistant</span>
+
+                                <div class="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-1 space-y-2">
+                                    <div v-for="(msg, index) in messages" :key="index"
+                                        :class="`flex ${msg.direction === 'user' ? 'justify-end' : 'justify-start'}`">
+                                        <div
+                                            class="py-1 px-2 rounded-lg max-w-[70%] bg-sky-900 text-white text-sm break-words">
+                                            {{ msg.content }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Input Area -->
+                                <form class="mt-2 flex flex-row gap-1">
+                                    <textarea v-model.trim="message" placeholder="Type a message..."
+                                        @keydown.enter.prevent="handleSubmit"
+                                        class="w-full p-2 rounded outline-none bg-transparent ring-0 text-sm border border-sky-900 resize-none"
+                                        rows="1" />
+                                </form>
+                            </div>
+                        </div>
+                    </PopoverPanel>
+
+                </Popover>
+            </div>
         </main>
+
         <div class="flex px-2 text-black">
             <PlayerControls />
         </div>
     </div>
 </template>
+<style scoped>
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.moving-border {
+    background: linear-gradient(270deg, #38bdf8, #826ef3, #cc4141);
+    background-size: 600% 600%;
+    animation: gradientMove 5s linear infinite;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-hide::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-hide::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.scrollbar-hide {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+</style>
