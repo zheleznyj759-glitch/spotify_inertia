@@ -1,9 +1,10 @@
 <script setup>
-import { ref, watchEffect, watch } from 'vue';
+import { ref, watchEffect, watch, nextTick } from 'vue';
 import Navbar from '../Components/Navbar.vue';
 import Sidebar from '../Components/Sidebar.vue';
 import PlayerControls from '../Components/PlayerControls.vue';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/vue'
+import axios from 'axios';
 const message = ref('')
 watch(open, (val) => {
     if (!val) message.value = '';
@@ -14,17 +15,104 @@ const messages = ref([{
     direction: 'user',
 }]);
 
-watch(messages, (newMessages) => {
-    console.log('Messages updated:', newMessages);
+const chatContainer = ref(null);
+
+watch(messages, () => {
+  nextTick(() => {
+    if (chatContainer.value) {
+      chatContainer.value.scrollTop = chatContainer.value.scrollHeight;
+    }
+  });
 }, { deep: true });
 
-const handleSubmit = () => {
-    messages.value.push({
-        content: message.value,
-        direction: 'agent',
-    });
-    message.value = '';
-}
+const isLoading = ref(false);
+
+// const handleSubmit = async() => {
+//     messages.value.push({
+//         content: message.value,
+//         direction: 'agent',
+//     });
+//     const rawMessage = message.value;
+//     message.value = '';
+//     // const response = await axios.post(`${import.meta.env.VITE_PUBLIC_GEMINI_API_URL}?key=${import.meta.env.VITE_PUBLIC_GEMINI_API_KEY}`,
+//     //   {
+//     //     "contents": [
+//     //       {
+//     //         "parts": [
+//     //           {
+//     //             "text": rawMessage,
+//     //           }
+//     //         ]
+//     //       }
+//     //     ]
+//     //   }
+//     // );
+//     // const reply = response.data.candidates[0]?.content.parts[0]?.text ?? '';
+//     messages.value.push({
+//         content: reply,
+//         direction: 'user',
+//     });
+// }
+const handleSubmit = async () => {
+  const rawMessage = message.value;
+
+  // Add user's message
+  messages.value.push({
+    content: rawMessage,
+    direction: 'agent',
+  });
+
+  message.value = '';
+  isLoading.value = true;
+
+  // Add typing indicator
+  const loadingMessage = {
+    content: 'loading',
+    direction: 'user',
+  };
+
+  messages.value.push(loadingMessage);
+
+  try {
+    const response = await axios.post(
+      `${import.meta.env.VITE_PUBLIC_GEMINI_API_URL}?key=${import.meta.env.VITE_PUBLIC_GEMINI_API_KEY}`,
+      {
+        contents: [
+          {
+            parts: [
+              {
+                text: rawMessage,
+              },
+            ],
+          },
+        ],
+      }
+    );
+
+    const reply = response.data.candidates[0]?.content.parts[0]?.text ?? '';
+
+    // Replace "..." with actual reply
+    const index = messages.value.indexOf(loadingMessage);
+    if (index !== -1) {
+      messages.value.splice(index, 1, {
+        content: reply,
+        direction: 'user',
+      });
+    }
+  } catch (error) {
+    // Optionally replace with error message
+    const index = messages.value.indexOf(loadingMessage);
+    if (index !== -1) {
+      messages.value.splice(index, 1, {
+        content: 'Something went wrong.',
+        direction: 'user',
+      });
+    }
+  } finally {
+    // isLoading.value = false;
+  }
+};
+
 
 </script>
 <template>
@@ -59,17 +147,21 @@ const handleSubmit = () => {
 
                                 <span class="font-bold text-xl mb-4">Chat Assistant</span>
 
-                                <div class="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-1 space-y-2">
+                                <div ref="chatContainer" class="flex-1 min-h-0 overflow-y-auto scrollbar-hide pr-1 space-y-2">
                                     <div v-for="(msg, index) in messages" :key="index"
                                         :class="`flex ${msg.direction === 'user' ? 'justify-end' : 'justify-start'}`">
+                                        
                                         <div
-                                            class="py-1 px-2 rounded-lg max-w-[70%] bg-sky-900 text-white text-sm break-words">
-                                            {{ msg.content }}
+                                            :class="`py-1 px-2 rounded-lg text-white text-sm break-words ${msg.content !== 'loading' ? 'max-w-[70%] bg-sky-900' : 'max-w-[30%]'}`">
+                                            <div v-if="msg.content !== 'loading'">{{ msg.content }}</div>
+                                            <div v-else class="flex items-center justify-center">
+                                                <span class="loader"></span>
+                                            </div>
                                         </div>
+                                        
                                     </div>
                                 </div>
 
-                                <!-- Input Area -->
                                 <form class="mt-2 flex flex-row gap-1">
                                     <textarea v-model.trim="message" placeholder="Type a message..."
                                         @keydown.enter.prevent="handleSubmit"
@@ -128,6 +220,35 @@ const handleSubmit = () => {
 .scrollbar-hide {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.loader {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+  position: relative;
+  color: #FFF;
+  box-sizing: border-box;
+  animation: animloader 2s linear infinite;
+}
+
+@keyframes animloader {
+  0% {
+    box-shadow: 14px 0 0 -2px,  38px 0 0 -2px,  -14px 0 0 -2px,  -38px 0 0 -2px;
+  }
+  25% {
+    box-shadow: 14px 0 0 -2px,  38px 0 0 -2px,  -14px 0 0 -2px,  -38px 0 0 2px;
+  }
+  50% {
+    box-shadow: 14px 0 0 -2px,  38px 0 0 -2px,  -14px 0 0 2px,  -38px 0 0 -2px;
+  }
+  75% {
+    box-shadow: 14px 0 0 2px,  38px 0 0 -2px,  -14px 0 0 -2px,  -38px 0 0 -2px;
+  }
+  100% {
+    box-shadow: 14px 0 0 -2px,  38px 0 0 2px,  -14px 0 0 -2px,  -38px 0 0 -2px;
+  }
 }
 
 </style>
