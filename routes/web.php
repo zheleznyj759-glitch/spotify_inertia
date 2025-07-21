@@ -6,15 +6,19 @@ use Inertia\Inertia;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TrackController;
 
-Route::inertia('/', 'Home')->name('home');
-Route::inertia('/profile', 'Profile')->name('profile');
+Route::middleware('auth')->group(function () {
+    Route::inertia('/', 'Home')->name('home');
+    Route::inertia('/profile', 'Profile')->name('profile');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/tracks', [TrackController::class, 'index']);
+});
 
-Route::inertia('/auth/register', 'Auth/Register')->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+Route::middleware('guest')->group(function () {
+    Route::prefix('auth')->group(function () {
+        Route::inertia('/register', 'Auth/Register')->name('register');
+        Route::inertia('/login', 'Auth/Login')->name('login');
+    });
 
-Route::inertia('/auth/login', 'Auth/Login')->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-Route::get('/tracks', [TrackController::class, 'index']);
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+});

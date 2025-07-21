@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watchEffect, watch, nextTick } from 'vue';
+import { ref, watchEffect, watch, nextTick, onMounted } from 'vue';
 import Navbar from '../Components/Navbar.vue';
 import Sidebar from '../Components/Sidebar.vue';
 import PlayerControls from '../Components/PlayerControls.vue';
@@ -27,36 +27,9 @@ watch(messages, () => {
 
 const isLoading = ref(false);
 
-// const handleSubmit = async() => {
-//     messages.value.push({
-//         content: message.value,
-//         direction: 'agent',
-//     });
-//     const rawMessage = message.value;
-//     message.value = '';
-//     // const response = await axios.post(`${import.meta.env.VITE_PUBLIC_GEMINI_API_URL}?key=${import.meta.env.VITE_PUBLIC_GEMINI_API_KEY}`,
-//     //   {
-//     //     "contents": [
-//     //       {
-//     //         "parts": [
-//     //           {
-//     //             "text": rawMessage,
-//     //           }
-//     //         ]
-//     //       }
-//     //     ]
-//     //   }
-//     // );
-//     // const reply = response.data.candidates[0]?.content.parts[0]?.text ?? '';
-//     messages.value.push({
-//         content: reply,
-//         direction: 'user',
-//     });
-// }
 const handleSubmit = async () => {
   const rawMessage = message.value;
 
-  // Add user's message
   messages.value.push({
     content: rawMessage,
     direction: 'agent',
